@@ -82,7 +82,7 @@ public class ChatSuggestorGui {
         this.chatScreenSized = chatScreenSized;
         this.suggestor = new ChatSuggestor(textField);
         this.formatter = new ChatFormatter(textField, suggestor);
-        this.textField.setRenderTextProvider(this::provideRenderText);
+        this.textField.addFormatter(this::provideRenderText);
     }
 
     public void setWindowActive(boolean windowActive) {
@@ -410,7 +410,7 @@ public class ChatSuggestorGui {
             }
             if (keyCode == KeyCodes.KEY_TAB) {
                 if (this.completed) {
-                    this.scroll(Screen.hasShiftDown() ? -1 : 1);
+                    this.scroll((modifiers & 1) != 0 ? -1 : 1);
                 }
 
                 this.complete();

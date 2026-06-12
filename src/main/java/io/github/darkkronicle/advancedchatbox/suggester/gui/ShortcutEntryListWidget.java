@@ -19,7 +19,7 @@ import io.github.darkkronicle.advancedchatcore.gui.buttons.NamedSimpleButton;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
+import fi.dy.masa.malilib.render.GuiContext;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -95,6 +95,6 @@ public class ShortcutEntryListWidget extends WidgetConfigListEntry<ShortcutSugge
     }
 
     @Override
-    public void renderEntry(int mouseX, int mouseY, boolean selected, DrawContext drawContext) {
+    public void renderEntry(int mouseX, int mouseY, boolean selected, GuiContext drawContext) {
     }
 }
